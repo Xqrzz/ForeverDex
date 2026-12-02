@@ -1,6 +1,6 @@
 local _, ns = ...
 ns.Module(function()
-local L, Art, Settings, Collection, CaptureVisuals = ns.L, ns.Art, ns.Settings, ns.Collection, ns.CaptureVisuals
+local L, Art, Settings, Collection, CaptureVisuals, Util = ns.L, ns.Art, ns.Settings, ns.Collection, ns.CaptureVisuals, ns.Util
 local PortraitCapture = {}
 ns.PortraitCapture = PortraitCapture
 
@@ -130,6 +130,7 @@ local function createPortraitCapture()
     end)
     badge:SetScript("OnHide", function() pulse:Stop() end)
     badge:SetScript("OnEnter", function(self)
+        if self:GetScript("OnUpdate") then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("ForeverDex")
         if self.holder then
@@ -140,6 +141,7 @@ local function createPortraitCapture()
             GameTooltip:AddLine(L.LEFT_CLICK_CAPTURE, 1, 1, 1)
         end
         addGuildLine(self, L.GUILD_RIGHT_CLICK)
+        GameTooltip:AddLine(L.PORTRAIT_BALL_DRAG, 0.7, 0.7, 0.7)
         GameTooltip:Show()
     end)
     badge:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -192,10 +194,12 @@ local function createPortraitCapture()
     owned:SetScript("OnShow", function(self) self:SetHolder(self.holder) end)
     owned:SetScript("OnHide", function() orbPulse:Stop() end)
     owned:SetScript("OnEnter", function(self)
+        if self:GetScript("OnUpdate") then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("ForeverDex")
         GameTooltip:AddLine(self.holder and L.COMBINATION_OWNED:format(self.holder.name) or L.ALREADY_ADDED, 1, 1, 1)
         addGuildLine(self, L.GUILD_CLICK)
+        GameTooltip:AddLine(L.PORTRAIT_BALL_DRAG, 0.7, 0.7, 0.7)
         GameTooltip:Show()
     end)
     owned:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -206,6 +210,88 @@ local capture, owned = createPortraitCapture()
 capture:Hide()
 owned:Hide()
 
+-- Place around the portrait ----------------------------------------------------------
+--
+-- Shift + drag moves the ball and the orb around the portrait; the angle is saved in
+-- ForeverDexDB.portraitBallAngle (degrees, 0 = right, 90 = top). Without a saved angle
+-- they keep the top right corner. A round portrait is circled; a frame without a
+-- portrait (as wide as a bar) is followed along its edge.
+
+local atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+local abs, cos, sin, rad, deg, min = math.abs, math.cos, math.sin, math.rad, math.deg, math.min
+
+local function readableSize(region)
+    local width, height = region:GetWidth(), region:GetHeight()
+    if not (Util.Readable(width) and Util.Readable(height)) or not width or not height then return end
+    if width <= 0 or height <= 0 then return end
+    return width, height
+end
+
+-- Offset of the ball from the center of the region, for an angle.
+local function offset(region, angle)
+    local width, height = readableSize(region)
+    if not width then return end
+    local x, y = cos(rad(angle)), sin(rad(angle))
+    local halfWidth, halfHeight = width / 2, height / 2
+    local ratio = width / height
+    if ratio > 0.8 and ratio < 1.25 then
+        -- Round portrait: the circle passes where the top right corner used to be.
+        local radius = (halfWidth + halfHeight) / 2 + 4
+        return x * radius, y * radius
+    end
+    -- Rectangle: the ray from the center meets the edge, a little inside it.
+    local reach = min(abs(x) > 0.001 and (halfWidth - 6) / abs(x) or math.huge,
+        abs(y) > 0.001 and (halfHeight - 6) / abs(y) or math.huge)
+    return x * reach, y * reach
+end
+
+local function placeMarkers()
+    local region = attachedRegion
+    if not region then return end
+    local angle = ForeverDexDB and ForeverDexDB.portraitBallAngle
+    local x, y
+    if type(angle) == "number" then x, y = offset(region, angle) end
+    for _, marker in ipairs({ capture, owned }) do
+        marker:ClearAllPoints()
+        if x then
+            marker:SetPoint("CENTER", region, "CENTER", x, y)
+        else
+            marker:SetPoint("CENTER", region, "TOPRIGHT", -6, -6)
+        end
+    end
+end
+
+-- While dragged, the angle follows the cursor around the center of the portrait.
+local function follow()
+    local centerX, centerY = CaptureVisuals.Center(attachedRegion)
+    if not centerX then return end
+    local cursorX, cursorY = GetCursorPosition()
+    local scale = UIParent:GetEffectiveScale()
+    local angle = deg(atan2(cursorY / scale - centerY, cursorX / scale - centerX))
+    if ForeverDexDB then ForeverDexDB.portraitBallAngle = angle end
+    placeMarkers()
+end
+
+for _, marker in ipairs({ capture, owned }) do
+    marker:RegisterForDrag("LeftButton")
+    marker:SetScript("OnDragStart", function(self)
+        if not IsShiftKeyDown() or not attachedRegion then return end
+        GameTooltip:Hide()
+        self.dragged = true
+        self:SetScript("OnUpdate", follow)
+    end)
+    marker:SetScript("OnDragStop", function(self)
+        self:SetScript("OnUpdate", nil)
+        -- The button is released over the ball: that click must not capture.
+        C_Timer.After(0, function() self.dragged = nil end)
+    end)
+    local click = marker:GetScript("OnClick")
+    marker:SetScript("OnClick", function(self, ...)
+        if self.dragged then return end
+        click(self, ...)
+    end)
+end
+
 -- Attaches the ball and orb to the current target frame; returns false if there is none.
 local function attachCapture()
     local host, region = targetAnchor()
@@ -215,11 +301,10 @@ local function attachCapture()
     attachedHost, attachedRegion = host, region
     for _, marker in ipairs({ capture, owned }) do
         marker:SetParent(host)
-        marker:ClearAllPoints()
-        marker:SetPoint("CENTER", region, "TOPRIGHT", -6, -6)
         -- Wide margin: ElvUI puts its text on raised layers.
         marker:SetFrameLevel(host:GetFrameLevel() + 120)
     end
+    placeMarkers()
     return true
 end
 

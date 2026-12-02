@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.7
+
+- Shift + drag the capture ball to move it around the target portrait. Its place is saved
+
 ## 1.8.6
 
 - Unlimited bonus cards: a new free bonus slot appears as soon as the last one is filled

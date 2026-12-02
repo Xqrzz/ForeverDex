@@ -30,7 +30,7 @@ read_globals = {
     "FACTION_ALLIANCE", "FACTION_HORDE", "GRAY_FONT_COLOR", "GameMenuFrame", "GameTooltip", "GameTooltip_SetTitle",
     "GetBindingAction", "GetBindingText", "GetCVar", "GetCVarBool", "GetChannelName", "GetCursorPosition", "GetGuildInfo", "GetLocale",
     "GetNormalizedRealmName", "GetNumGroupMembers", "GetNumPartyMembers", "GetPlayerInfoByGUID", "GetRealZoneText",
-    "GetTime", "GetUnitName", "HIGHLIGHT_FONT_COLOR", "HideUIPanel", "InCombatLockdown",
+    "GetTime", "GetUnitName", "HIGHLIGHT_FONT_COLOR", "HideUIPanel", "InCombatLockdown", "IsShiftKeyDown",
     "IsInGroup", "IsInGuild", "IsInInstance", "IsInRaid", "LE_PARTY_CATEGORY_HOME",
     "LE_PARTY_CATEGORY_INSTANCE", "Menu", "MenuUtil", "Minimap", "NO", "PanelTemplates_SetNumTabs",
     "PanelTemplates_SetTab", "PlaySound", "RAID_CLASS_COLORS", "ReloadUI", "SOUNDKIT",
