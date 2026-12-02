@@ -476,7 +476,7 @@ ns.Locales.deDE = {
         "Der nächste legendäre Name steht vielleicht gerade am Auktionshaus Schlange.",
     },
     HOME_NEWS_LINES = {
-        "Umschalt + Ziehen bewegt den Fangball um das Porträt des Ziels. Seine Position wird gespeichert.",
+        "Der Fangball lässt sich jetzt mit Umschalt + Ziehen um das Porträt des Ziels bewegen und behält seinen Platz.",
     },
     BINDING_CAPTURE_GUILD = "Gilde des Ziels fangen",
     PORTRAIT_BALL_DRAG = "Umschalt + Ziehen: Ball um das Porträt bewegen",

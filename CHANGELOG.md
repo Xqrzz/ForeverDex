@@ -2,7 +2,7 @@
 
 ## 1.8.7
 
-- Shift + drag the capture ball to move it around the target portrait. Its place is saved
+- The capture ball can now be moved around the target portrait with Shift + drag, and keeps its place
 
 ## 1.8.6
 

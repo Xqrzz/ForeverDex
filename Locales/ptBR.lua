@@ -476,7 +476,7 @@ ns.Locales.ptBR = {
         "O próximo nome lendário pode estar na fila da casa de leilões agora mesmo.",
     },
     HOME_NEWS_LINES = {
-        "Shift + arrastar a bola de captura para movê-la em torno do retrato do alvo. A posição fica salva.",
+        "A bola de captura agora pode ser movida em torno do retrato do alvo com Shift + arrastar, e mantém o seu lugar.",
     },
     BINDING_CAPTURE_GUILD = "Capturar a guilda do alvo",
     PORTRAIT_BALL_DRAG = "Shift + arrastar: mover a bola em torno do retrato",

@@ -476,7 +476,7 @@ ns.Locales.frFR = {
         "Le prochain nom légendaire fait peut-être la queue à l’hôtel des ventes en ce moment même.",
     },
     HOME_NEWS_LINES = {
-        "Maj + glisser la balle de capture pour la déplacer autour du portrait de la cible. Sa place est retenue.",
+        "La balle de capture peut maintenant être déplacée autour du portrait de la cible avec Maj + glisser, et garde sa place.",
     },
     BINDING_CAPTURE_GUILD = "Capturer la guilde de la cible",
     PORTRAIT_BALL_DRAG = "Maj + glisser : déplacer la balle autour du portrait",

@@ -479,7 +479,7 @@ ns.Locales.enUS = {
         "The next legendary name might be standing in line at the auction house right now.",
     },
     HOME_NEWS_LINES = {
-        "Shift + drag the capture ball to move it around the target portrait. Its place is saved.",
+        "The capture ball can now be moved around the target portrait with Shift + drag, and keeps its place.",
     },
     BINDING_CAPTURE_GUILD = "Capture target's guild",
     PORTRAIT_BALL_DRAG = "Shift + drag: move the ball around the portrait",

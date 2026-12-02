@@ -476,7 +476,7 @@ ns.Locales.itIT = {
         "Il prossimo nome leggendario potrebbe essere in fila alla casa d’aste proprio adesso.",
     },
     HOME_NEWS_LINES = {
-        "Maiusc + trascina la sfera di cattura per spostarla attorno al ritratto del bersaglio. La posizione viene salvata.",
+        "La sfera di cattura ora si può spostare attorno al ritratto del bersaglio con Maiusc + trascina, e mantiene la sua posizione.",
     },
     BINDING_CAPTURE_GUILD = "Cattura la gilda del bersaglio",
     PORTRAIT_BALL_DRAG = "Maiusc + trascina: sposta la sfera attorno al ritratto",

@@ -476,7 +476,7 @@ ns.Locales.esES = {
         "Puede que el próximo nombre legendario esté haciendo cola en la casa de subastas ahora mismo.",
     },
     HOME_NEWS_LINES = {
-        "Mayús + arrastrar la bola de captura para moverla alrededor del retrato del objetivo. Su posición se guarda.",
+        "La bola de captura ahora se puede mover alrededor del retrato del objetivo con Mayús + arrastrar, y conserva su lugar.",
     },
     BINDING_CAPTURE_GUILD = "Capturar la hermandad del objetivo",
     PORTRAIT_BALL_DRAG = "Mayús + arrastrar: mover la bola alrededor del retrato",
