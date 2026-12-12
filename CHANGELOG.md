@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.8
+
+- Battlegrounds: opponents can now be captured, and the capture ball shows on their portrait
+- When the game hides a player's identity, the capture now says so instead of doing nothing
+
 ## 1.8.7
 
 - The capture ball can now be moved around the target portrait with Shift + drag, and keeps its place

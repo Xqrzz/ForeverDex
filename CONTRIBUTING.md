@@ -14,6 +14,7 @@
 | `PopupMenu.lua` | Menus opened by ForeverDex (card and banner menus, dropdowns): the game's menus with the mouse, a small menu of its own with the controller, where an addon's game menu cannot close without a blocked protected action. |
 | `Settings.lua` | Settings panel and default values. |
 | `Catalog.lua` | Playable combinations, card themes, search, filters and sorting. |
+| `Battleground.lua` | Finds a battleground opponent on the scoreboard, since the game hides their race, class and gender. |
 | `Collection.lua` | Reading the target, saved data migration, adding and replacing cards. |
 | `Guilds.lua` | Guild captures (right-click on the portrait ball): reading the target's guild, the ordered list in `ForeverDexDB.guilds`, moving and removing guilds, faction colors and crests. |
 | `CaptureVisuals.lua` | Capture animation and the notification rising from the bottom of the screen, for a card (capture ball) or a guild (guild ball). |

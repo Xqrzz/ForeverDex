@@ -237,6 +237,7 @@ ns.Locales.deDE = {
     CHAT_ALREADY = "|cff63ded1ForeverDex|r: %s ist bereits in deiner Sammlung.",
     CHAT_CAPTURE_FAILED = "|cff63ded1ForeverDex|r: Dieser Spieler konnte im Chat nicht erkannt werden. Empfangene Daten:",
     CHAT_FACTION_PROMPT = "Zu welcher Fraktion gehört %s?",
+    TARGET_HIDDEN = "Das Spiel verbirgt die Identität dieses Spielers derzeit vor Addons. Versuche es auf einem Schlachtfeld gleich noch einmal.",
     COMBINATION_OWNED = "Kombination bereits gefangen: %s",
     CLICK_TO_REPLACE = "Klicken, um diese Karte zu ersetzen oder als Bonus hinzuzufügen.",
     FAVORITE_HELD_PROMPT = "%s belegt diese Karte und ist ein Favorit: Die Karte wird nicht ersetzt.\n%s stattdessen als Bonus hinzufügen?",
@@ -476,7 +477,8 @@ ns.Locales.deDE = {
         "Der nächste legendäre Name steht vielleicht gerade am Auktionshaus Schlange.",
     },
     HOME_NEWS_LINES = {
-        "Der Fangball lässt sich jetzt mit Umschalt + Ziehen um das Porträt des Ziels bewegen und behält seinen Platz.",
+        "Schlachtfelder: Gegner können jetzt gefangen werden, und der Fangball erscheint an ihrem Porträt.",
+        "Wenn das Spiel die Identität eines Spielers verbirgt, meldet der Fang das jetzt, statt nichts zu tun.",
     },
     BINDING_CAPTURE_GUILD = "Gilde des Ziels fangen",
     PORTRAIT_BALL_DRAG = "Umschalt + Ziehen: Ball um das Porträt bewegen",

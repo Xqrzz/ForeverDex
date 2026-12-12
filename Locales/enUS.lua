@@ -238,6 +238,7 @@ ns.Locales.enUS = {
     CHAT_ALREADY = "|cff63ded1ForeverDex|r: %s is already in your collection.",
     CHAT_CAPTURE_FAILED = "|cff63ded1ForeverDex|r: Could not identify this player from chat. Data received:",
     CHAT_FACTION_PROMPT = "Which faction is %s from?",
+    TARGET_HIDDEN = "The game hides this player's identity from addons for now. In a battleground, try again in a moment.",
     COMBINATION_OWNED = "Combination already caught: %s",
     CLICK_TO_REPLACE = "Click to replace this card or add as a bonus.",
     FAVORITE_HELD_PROMPT = "%s holds this card, which is a favorite: it will not be replaced.\nAdd %s as a bonus instead?",
@@ -479,7 +480,8 @@ ns.Locales.enUS = {
         "The next legendary name might be standing in line at the auction house right now.",
     },
     HOME_NEWS_LINES = {
-        "The capture ball can now be moved around the target portrait with Shift + drag, and keeps its place.",
+        "Battlegrounds: opponents can now be captured, and the capture ball shows on their portrait.",
+        "When the game hides a player's identity, the capture now says so instead of doing nothing.",
     },
     BINDING_CAPTURE_GUILD = "Capture target's guild",
     PORTRAIT_BALL_DRAG = "Shift + drag: move the ball around the portrait",

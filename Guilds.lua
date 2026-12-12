@@ -172,7 +172,8 @@ end
 -- The portrait ball (right-click), its orb, the Guilds page button, the key binding
 -- and "/fdex guild" all come here.
 function Guilds.Capture()
-    local member = Collection.ReadTarget()
+    local member, hidden = Collection.ReadTarget()
+    if hidden then Collection.PrintHidden(hidden) end
     if not member then return end
     local guild = guildOf(member)
     if not guild then

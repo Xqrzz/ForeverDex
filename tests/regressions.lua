@@ -570,7 +570,98 @@ local function testUnlimitedBonus()
     assert(not Cards.Shared(entries["bonus:5"], true))
 end
 
+-- Battleground: the client hides everything about an opponent but the name.
+local function testBattleground()
+    local SECRET = setmetatable({}, { __eq = function() error("a secret value was compared") end })
+    local names = { "Ennemi", "Test" }
+    local scores, active, requests, printed, refreshed, onEvent = {}, true, 0, {}, 0, nil
+    local now, skyborne = 100, "Éolide sculpte-vents"
+    local function secrets() return SECRET, SECRET, SECRET end
+    local ns, env, loadModule = environment({
+        StaticPopupDialogs = {},
+        issecretvalue = function(value) return rawequal(value, SECRET) end,
+        time = function() return 100 end,
+        GetTime = function() return now end,
+        print = function(line) printed[#printed + 1] = line end,
+        GetNormalizedRealmName = function() return "Forever" end,
+        CreateFrame = function()
+            return {
+                SetScript = function(_, _, callback) onEvent = callback end,
+                RegisterEvent = noop, UnregisterEvent = noop,
+            }
+        end,
+        C_Timer = { After = function(_, callback) callback() end },
+        UnitIsPlayer = function() return true end,
+        UnitIsUnit = function() return false end,
+        UnitName = function() return names[1], names[2] end,
+        UnitFullName = function(unit) if unit == "player" then return "Moi", "Test" end return secrets() end,
+        UnitRace = secrets, UnitClass = secrets, UnitSex = secrets,
+        UnitFactionGroup = secrets, UnitLevel = secrets, GetGuildInfo = secrets,
+        C_CreatureInfo = {
+            GetClassInfo = function(id) return { classFile = "CLASS" .. id, className = "Class " .. id } end,
+            GetRaceInfo = function(id)
+                return { raceName = ({ [2] = "Orc", [5] = "Mort-vivant", [95] = skyborne, [96] = skyborne })[id] or "Race" .. id }
+            end,
+        },
+        C_PvP = { IsActiveBattlefield = function() return active end, GetScoreInfo = function(i) return scores[i] end },
+        GetNumBattlefieldScores = function() return #scores end,
+        RequestBattlefieldScoreData = function() requests = requests + 1 end,
+    })
+    ns.Art = { HasAtlas = function() return false end }
+    ns.Settings = { Get = noop }
+    ns.Share = { PrepareCapture = noop, RevealCapture = noop }
+    ns.UI = { UpdateTarget = function() refreshed = refreshed + 1 end }
+    loadModule("Catalog.lua")
+    loadModule("Battleground.lua")
+    loadModule("Collection.lua")
+    env.ForeverDexDB = ns.SavedData.Prepare({ version = 2, cards = {} })
+    ns.Collection.Initialize(noop, noop)
+    local function score(name, race, class, sex, faction)
+        return { name = name, raceName = race, classToken = class, gender = sex, faction = faction, guid = SECRET }
+    end
+    local function key()
+        local entry = ns.Collection.ReadTarget()
+        return entry and entry.key
+    end
+
+    -- Not on the scoreboard yet: it is asked once, and the answer refreshes the target.
+    ns.Collection.Capture()
+    ns.Collection.Capture()
+    assert(requests == 1 and printed[1] == ns.L.CHAT_PREFIX .. ns.L.TARGET_HIDDEN)
+    onEvent({ UnregisterEvent = noop })
+    assert(refreshed == 1)
+    now = 110
+    assert(not key() and requests == 2)
+
+    scores = { score("Ennemi Testament", "Orc", "CLASS1", 2, 0), score("Ennemi Test", "Orc", "CLASS3", 3, 0) }
+    assert(key() == "2:3:3", "the opponent was not found by full name")
+    ns.Collection.Capture()
+    assert(env.ForeverDexDB.cards["2:3:3"].name == "Ennemi Test")
+    -- Lines seen in game: the race stays masculine for a woman.
+    scores = { score("Ennemi Test", "Éolide sculpte-vents", "CLASS11", 3, 0) }
+    assert(key() == "96:11:3")
+    -- Names with a realm, and a race name shared by both factions.
+    scores = { score("Ennemi Test-Ailleurs", "Mort-vivant", "CLASS8", 3, 0) }
+    assert(key() == "5:8:3")
+    scores = { score("Ennemi-Test", skyborne, "CLASS3", 2, 0) }
+    assert(key() == "96:3:2")
+    scores[1].faction = 1
+    assert(key() == "95:3:2")
+    names = { "Ennemi Test" }
+    assert(key() == "95:3:2", "a full name in a single value was not split")
+    -- A race the catalog does not know is reported with what the game answered.
+    scores[1].raceName = "Inconnu"
+    ns.Collection.Capture()
+    assert(printed[#printed]:find("Inconnu", 1, true))
+    -- A hidden name, and a hidden player outside a battleground.
+    names = { SECRET, SECRET }
+    assert(select(2, ns.Collection.ReadTarget()) == true)
+    names, active, now = { "Ennemi", "Test" }, false, 200
+    assert(not key() and requests == 2)
+end
+
 testCards()
+testBattleground()
 testUnlimitedBonus()
 testReveal()
 testShare()

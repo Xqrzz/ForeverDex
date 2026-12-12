@@ -237,6 +237,7 @@ ns.Locales.frFR = {
     CHAT_ALREADY = "|cff63ded1ForeverDex|r: %s est déjà dans ta collection.",
     CHAT_CAPTURE_FAILED = "|cff63ded1ForeverDex|r: Impossible d’identifier ce joueur depuis le chat. Données reçues :",
     CHAT_FACTION_PROMPT = "De quelle faction est %s ?",
+    TARGET_HIDDEN = "Le jeu masque l’identité de ce joueur aux addons pour le moment. En champ de bataille, réessaie dans un instant.",
     COMBINATION_OWNED = "Combinaison déjà capturée : %s",
     CLICK_TO_REPLACE = "Cliquer pour remplacer cette carte ou ajouter en bonus.",
     FAVORITE_HELD_PROMPT = "%s occupe cette carte, qui est en favori : elle ne sera pas remplacée.\nAjouter %s en bonus à la place ?",
@@ -476,7 +477,8 @@ ns.Locales.frFR = {
         "Le prochain nom légendaire fait peut-être la queue à l’hôtel des ventes en ce moment même.",
     },
     HOME_NEWS_LINES = {
-        "La balle de capture peut maintenant être déplacée autour du portrait de la cible avec Maj + glisser, et garde sa place.",
+        "Champs de bataille : les adversaires peuvent maintenant être capturés, et la balle de capture s’affiche sur leur portrait.",
+        "Quand le jeu masque l’identité d’un joueur, la capture le signale au lieu de ne rien faire.",
     },
     BINDING_CAPTURE_GUILD = "Capturer la guilde de la cible",
     PORTRAIT_BALL_DRAG = "Maj + glisser : déplacer la balle autour du portrait",

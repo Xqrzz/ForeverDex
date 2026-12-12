@@ -6,6 +6,11 @@ ns.Collection = Collection
 local onChanged, onCapture
 local readable = Util.Readable
 
+-- A value the client hides: unlike nil, it must not even be compared.
+local function concealed(value)
+    return issecretvalue ~= nil and issecretvalue(value) == true
+end
+
 local function setCharacterName(entry, firstName, surname)
     entry.firstName = firstName
     entry.surname = surname
@@ -13,26 +18,57 @@ local function setCharacterName(entry, firstName, surname)
     entry.id = entry.name
 end
 
--- Reads the target, or the given unit (party member, clicked portrait…).
+-- In Forever, UnitFullName and UnitName return the first and last name separately. Only
+-- UnitName stays readable for the opponents of a battleground.
+local function unitNames(unit)
+    local firstName, surname = UnitFullName(unit)
+    if readable(firstName) and readable(surname) then return firstName, surname end
+    firstName, surname = UnitName(unit)
+    if readable(firstName) and not concealed(surname) and surname == nil then
+        local first, last = firstName:match("^(%S+)%s+(.+)$")
+        if first then return first, last end
+    end
+    return firstName, surname
+end
+
+-- Card of the unit. When the client hides its race, class or gender, the battleground
+-- scoreboard gives them. The second value tells that they could not be read: true, or
+-- what the scoreboard answered when it matches no card.
+local function unitSlot(unit, fullName)
+    local _, _, race = UnitRace(unit)
+    local _, _, class = UnitClass(unit)
+    local sex = UnitSex(unit)
+    if readable(race) and readable(class) and readable(sex) then
+        return Catalog.byKey[Catalog.SlotKey(race, class, sex)]
+    end
+    local score = ns.Battleground.Find(fullName)
+    local slot = score and Catalog.SlotForRaceName(score.race, score.class, score.sex, score.faction)
+    if slot then return slot end
+    return nil, score and ("%s - %s - %s"):format(score.race, score.class, score.sex) or true
+end
+
+-- The target is a player the client hides: the capture explains why nothing happens.
+function Collection.PrintHidden(hidden)
+    print(L.CHAT_PREFIX .. L.TARGET_HIDDEN)
+    if type(hidden) == "string" then print("   " .. hidden) end
+end
+
+-- Reads the target, or the given unit (party member, clicked portrait…). Without a
+-- result, the second value tells that the unit is a player the client hides.
 function Collection.ReadTarget(unit)
     unit = unit or "target"
     local player = UnitIsPlayer(unit)
     if not readable(player) or not player then return end
     local selfTarget = UnitIsUnit(unit, "player")
     if not readable(selfTarget) or selfTarget then return end
-    -- In Forever, UnitFullName returns the first and last name separately.
-    local firstName, surname = UnitFullName(unit)
-    local _, _, race = UnitRace(unit)
-    local _, _, class = UnitClass(unit)
-    local sex = UnitSex(unit)
-    -- The client answers UNKNOWNOBJECT until the unit has fully loaded.
-    if not readable(firstName) or firstName == "" or firstName == UNKNOWNOBJECT
-        or not readable(surname) or surname == ""
-        or not readable(race) or not readable(class) or not readable(sex) then
-        return
+    local firstName, surname = unitNames(unit)
+    if not readable(firstName) or not readable(surname) then
+        return nil, concealed(firstName) or concealed(surname)
     end
-    local slot = Catalog.byKey[Catalog.SlotKey(race, class, sex)]
-    if not slot then return end
+    -- The client answers UNKNOWNOBJECT until the unit has fully loaded.
+    if firstName == "" or firstName == UNKNOWNOBJECT or surname == "" then return end
+    local slot, hidden = unitSlot(unit, firstName .. " " .. surname)
+    if not slot then return nil, hidden end
     local entry = { key = slot.key }
     setCharacterName(entry, firstName, surname)
     -- Optional details for the detail page: they are never used to identify the character.
@@ -383,8 +419,9 @@ end
 
 -- The target is a player or a hunter pet: the ball, the button and the key binding all come here.
 function Collection.Capture()
-    local entry = Collection.ReadTarget()
+    local entry, hidden = Collection.ReadTarget()
     if entry then return place(entry) end
+    if hidden then return Collection.PrintHidden(hidden) end
     local pet = Collection.ReadPet()
     if pet then capturePet(pet) end
 end
@@ -553,8 +590,9 @@ function Collection.SaveAsBonus(entry, noThrow)
 end
 
 function Collection.CaptureBonus()
-    local entry = Collection.ReadTarget()
-    if entry then Collection.SaveAsBonus(entry) end
+    local entry, hidden = Collection.ReadTarget()
+    if entry then return Collection.SaveAsBonus(entry) end
+    if hidden then Collection.PrintHidden(hidden) end
 end
 
 -- Moves a standard card to a free bonus slot, with its date and details.

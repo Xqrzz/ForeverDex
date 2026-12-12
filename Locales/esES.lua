@@ -237,6 +237,7 @@ ns.Locales.esES = {
     CHAT_ALREADY = "|cff63ded1ForeverDex|r: %s ya está en tu colección.",
     CHAT_CAPTURE_FAILED = "|cff63ded1ForeverDex|r: No se pudo identificar a este jugador desde el chat. Datos recibidos:",
     CHAT_FACTION_PROMPT = "¿De qué facción es %s?",
+    TARGET_HIDDEN = "El juego oculta por ahora la identidad de este jugador a los addons. En un campo de batalla, vuelve a intentarlo en un momento.",
     COMBINATION_OWNED = "Combinación ya capturada: %s",
     CLICK_TO_REPLACE = "Clic para reemplazar esta carta o añadir como bonus.",
     FAVORITE_HELD_PROMPT = "%s ocupa esta carta y es favorita: no se reemplazará.\n¿Añadir a %s como bonus en su lugar?",
@@ -476,7 +477,8 @@ ns.Locales.esES = {
         "Puede que el próximo nombre legendario esté haciendo cola en la casa de subastas ahora mismo.",
     },
     HOME_NEWS_LINES = {
-        "La bola de captura ahora se puede mover alrededor del retrato del objetivo con Mayús + arrastrar, y conserva su lugar.",
+        "Campos de batalla: ahora se puede capturar a los oponentes, y la bola de captura aparece en su retrato.",
+        "Cuando el juego oculta la identidad de un jugador, la captura lo indica en lugar de no hacer nada.",
     },
     BINDING_CAPTURE_GUILD = "Capturar la hermandad del objetivo",
     PORTRAIT_BALL_DRAG = "Mayús + arrastrar: mover la bola alrededor del retrato",

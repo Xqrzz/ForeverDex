@@ -285,6 +285,34 @@ local function normalize(value)
     -- Literal search, insensitive to case and common accents.
     return value:lower():gsub("[\194-\244][\128-\191]+", accents)
 end
+
+-- Card matching a race name written in the client language, as the battleground
+-- scoreboard gives it: always the masculine form, the one GetRaceInfo returns too.
+local raceIDsByName
+function Catalog.SlotForRaceName(raceName, classToken, sex, faction)
+    if not raceIDsByName then
+        raceIDsByName = {}
+        for _, info in ipairs(raceList) do
+            local race = C_CreatureInfo.GetRaceInfo(info.id)
+            if race and race.raceName then
+                local key = normalize(race.raceName)
+                raceIDsByName[key] = raceIDsByName[key] or {}
+                table.insert(raceIDsByName[key], info.id)
+            end
+        end
+    end
+    -- Both Skyborne races can share a name: the faction picks between them.
+    local found
+    for _, raceID in ipairs(raceIDsByName[(normalize(raceName))] or {}) do
+        for _, slot in ipairs(standardSlots) do
+            if slot.raceID == raceID and slot.token == classToken and slot.sexID == sex then
+                if not found or Catalog.RaceFaction(raceID) == faction then found = slot end
+            end
+        end
+    end
+    return found
+end
+
 -- Produces the filtered view without changing the collection.
 -- filters holds checked sets: races, classes, sexes and, optionally, capturers. Within a
 -- category, one box is enough; across categories, all must match (Orc AND Shaman).

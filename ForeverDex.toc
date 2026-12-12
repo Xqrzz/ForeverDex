@@ -2,7 +2,7 @@
 ## Title: ForeverDex
 ## Notes: Collect funny character names in WoW Forever.
 ## Notes-frFR: Le carnet des noms improbables de WoW Forever.
-## Version: 1.8.7
+## Version: 1.8.8
 ## IconTexture: Interface\AddOns\ForeverDex\Media\IconSmall
 ## SavedVariables: ForeverDexDB
 
@@ -23,6 +23,7 @@ Gamepad.lua
 Dialog.lua
 Settings.lua
 Catalog.lua
+Battleground.lua
 Collection.lua
 Guilds.lua
 Achievements.lua

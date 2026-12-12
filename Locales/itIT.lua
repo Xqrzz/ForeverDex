@@ -237,6 +237,7 @@ ns.Locales.itIT = {
     CHAT_ALREADY = "|cff63ded1ForeverDex|r: %s è già nella tua collezione.",
     CHAT_CAPTURE_FAILED = "|cff63ded1ForeverDex|r: Impossibile identificare questo giocatore dalla chat. Dati ricevuti:",
     CHAT_FACTION_PROMPT = "Di quale fazione è %s?",
+    TARGET_HIDDEN = "Per ora il gioco nasconde agli addon l’identità di questo giocatore. In un campo di battaglia, riprova tra un momento.",
     COMBINATION_OWNED = "Combinazione già catturata: %s",
     CLICK_TO_REPLACE = "Clicca per sostituire questa carta o aggiungere come bonus.",
     FAVORITE_HELD_PROMPT = "%s occupa questa carta ed è tra i preferiti: non verrà sostituita.\nAggiungere %s come bonus invece?",
@@ -476,7 +477,8 @@ ns.Locales.itIT = {
         "Il prossimo nome leggendario potrebbe essere in fila alla casa d’aste proprio adesso.",
     },
     HOME_NEWS_LINES = {
-        "La sfera di cattura ora si può spostare attorno al ritratto del bersaglio con Maiusc + trascina, e mantiene la sua posizione.",
+        "Campi di battaglia: ora gli avversari possono essere catturati e la sfera di cattura appare sul loro ritratto.",
+        "Quando il gioco nasconde l’identità di un giocatore, la cattura lo segnala invece di non fare nulla.",
     },
     BINDING_CAPTURE_GUILD = "Cattura la gilda del bersaglio",
     PORTRAIT_BALL_DRAG = "Maiusc + trascina: sposta la sfera attorno al ritratto",
