@@ -477,8 +477,7 @@ ns.Locales.ptBR = {
         "O próximo nome lendário pode estar na fila da casa de leilões agora mesmo.",
     },
     HOME_NEWS_LINES = {
-        "Campos de batalha: agora é possível capturar os oponentes, e a bola de captura aparece no retrato deles.",
-        "Quando o jogo oculta a identidade de um jogador, a captura avisa em vez de não fazer nada.",
+        "Corrigidas as capturas nos campos de batalha.",
     },
     BINDING_CAPTURE_GUILD = "Capturar a guilda do alvo",
     PORTRAIT_BALL_DRAG = "Shift + arrastar: mover a bola em torno do retrato",

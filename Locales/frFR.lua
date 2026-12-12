@@ -477,8 +477,7 @@ ns.Locales.frFR = {
         "Le prochain nom légendaire fait peut-être la queue à l’hôtel des ventes en ce moment même.",
     },
     HOME_NEWS_LINES = {
-        "Champs de bataille : les adversaires peuvent maintenant être capturés, et la balle de capture s’affiche sur leur portrait.",
-        "Quand le jeu masque l’identité d’un joueur, la capture le signale au lieu de ne rien faire.",
+        "Correction des captures en champ de bataille.",
     },
     BINDING_CAPTURE_GUILD = "Capturer la guilde de la cible",
     PORTRAIT_BALL_DRAG = "Maj + glisser : déplacer la balle autour du portrait",

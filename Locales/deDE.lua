@@ -477,8 +477,7 @@ ns.Locales.deDE = {
         "Der nächste legendäre Name steht vielleicht gerade am Auktionshaus Schlange.",
     },
     HOME_NEWS_LINES = {
-        "Schlachtfelder: Gegner können jetzt gefangen werden, und der Fangball erscheint an ihrem Porträt.",
-        "Wenn das Spiel die Identität eines Spielers verbirgt, meldet der Fang das jetzt, statt nichts zu tun.",
+        "Das Fangen auf Schlachtfeldern wurde korrigiert.",
     },
     BINDING_CAPTURE_GUILD = "Gilde des Ziels fangen",
     PORTRAIT_BALL_DRAG = "Umschalt + Ziehen: Ball um das Porträt bewegen",

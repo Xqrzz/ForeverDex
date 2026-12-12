@@ -477,8 +477,7 @@ ns.Locales.itIT = {
         "Il prossimo nome leggendario potrebbe essere in fila alla casa d’aste proprio adesso.",
     },
     HOME_NEWS_LINES = {
-        "Campi di battaglia: ora gli avversari possono essere catturati e la sfera di cattura appare sul loro ritratto.",
-        "Quando il gioco nasconde l’identità di un giocatore, la cattura lo segnala invece di non fare nulla.",
+        "Corrette le catture nei campi di battaglia.",
     },
     BINDING_CAPTURE_GUILD = "Cattura la gilda del bersaglio",
     PORTRAIT_BALL_DRAG = "Maiusc + trascina: sposta la sfera attorno al ritratto",

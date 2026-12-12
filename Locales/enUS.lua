@@ -480,8 +480,7 @@ ns.Locales.enUS = {
         "The next legendary name might be standing in line at the auction house right now.",
     },
     HOME_NEWS_LINES = {
-        "Battlegrounds: opponents can now be captured, and the capture ball shows on their portrait.",
-        "When the game hides a player's identity, the capture now says so instead of doing nothing.",
+        "Fixed captures in battlegrounds.",
     },
     BINDING_CAPTURE_GUILD = "Capture target's guild",
     PORTRAIT_BALL_DRAG = "Shift + drag: move the ball around the portrait",

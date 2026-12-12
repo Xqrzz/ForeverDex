@@ -2,8 +2,7 @@
 
 ## 1.8.8
 
-- Battlegrounds: opponents can now be captured, and the capture ball shows on their portrait
-- When the game hides a player's identity, the capture now says so instead of doing nothing
+- Fixed captures in battlegrounds
 
 ## 1.8.7
 

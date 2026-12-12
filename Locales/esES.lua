@@ -477,8 +477,7 @@ ns.Locales.esES = {
         "Puede que el próximo nombre legendario esté haciendo cola en la casa de subastas ahora mismo.",
     },
     HOME_NEWS_LINES = {
-        "Campos de batalla: ahora se puede capturar a los oponentes, y la bola de captura aparece en su retrato.",
-        "Cuando el juego oculta la identidad de un jugador, la captura lo indica en lugar de no hacer nada.",
+        "Se han corregido las capturas en los campos de batalla.",
     },
     BINDING_CAPTURE_GUILD = "Capturar la hermandad del objetivo",
     PORTRAIT_BALL_DRAG = "Mayús + arrastrar: mover la bola alrededor del retrato",
